@@ -1,0 +1,85 @@
+site_name: Cyber Awareness and Training Program Playbook
+site_description: A complete guide to building and running an enterprise cyber awareness and training program
+site_url: https://SaltWaterCress.github.io/cyber-awareness-playbook/
+repo_url: https://github.com/SaltWaterCress/cyber-awareness-playbook
+edit_uri: ""
+
+theme:
+  name: material
+  font: false
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+  palette:
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+extra_css:
+  - stylesheets/extra.css
+
+markdown_extensions:
+  - tables
+  - toc:
+      permalink: false
+  - attr_list
+  - md_in_html
+
+plugins:
+  - search
+
+nav:
+  - Home: index.md
+  - Business case:
+      - Why the program is needed: business-case/why-needed.md
+      - Threat landscape: business-case/threat-landscape.md
+      - Making the case to leadership: business-case/leadership-case.md
+  - Foundations:
+      - Frameworks and standards: foundations/frameworks.md
+      - Governance and ownership: foundations/governance.md
+      - Maturity model: foundations/maturity.md
+  - Program design:
+      - Baseline and risk profiling: design/baseline.md
+      - Audience segmentation: design/segmentation.md
+      - Curriculum: design/curriculum.md
+      - Content and channels: design/content-channels.md
+  - Running the program:
+      - Operating model: operate/operating-model.md
+      - Annual calendar: operate/annual-calendar.md
+      - Phishing simulation: operate/phishing-simulation.md
+      - Handling clickers: operate/clickers.md
+      - Reporting culture: operate/reporting-culture.md
+      - Champions network: operate/champions.md
+  - Emerging threats:
+      - AI-enabled social engineering: threats/ai-social-engineering.md
+      - Other human-targeted attacks: threats/other-attacks.md
+  - Measurement:
+      - Metrics and KPIs: measure/metrics.md
+      - Reporting to the board: measure/board-reporting.md
+  - Delivery plan:
+      - Roadmap: plan/roadmap.md
+      - Tooling and vendors: plan/tooling.md
+      - Budget and resourcing: plan/budget.md
+      - Risks and pitfalls: plan/pitfalls.md
+  - Templates:
+      - Program charter: toolkit/charter.md
+      - Simulation approval checklist: toolkit/simulation-checklist.md
+      - Clicker communication: toolkit/clicker-comms.md
+      - Incident-style reporting guide: toolkit/reporting-guide.md
+  - Reference:
+      - Glossary: reference/glossary.md
+      - Further reading: reference/further-reading.md
