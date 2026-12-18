@@ -1,0 +1,69 @@
+{% set sections = nav.items | selectattr('is_section') | list %}
+{% set descriptions = {
+  "business-case": "Explain human risk and make the case for leadership support.",
+  "foundations": "Set responsibilities, select standards and assess maturity.",
+  "design": "Match training to the risks employees face in their roles.",
+  "operate": "Plan campaigns, run simulations and build a reporting culture.",
+  "threats": "Prepare teams for AI impersonation and other social engineering tactics.",
+  "measure": "Track changes in behavior and present results to the board.",
+  "plan": "Build a 12-month roadmap, choose tools and plan the budget.",
+  "toolkit": "Use the charter, approval checklist and staff communications.",
+  "reference": "Look up terms, standards and sources for further reading."
+} %}
+<div class="front">
+  <section class="hero" id="cyber-awareness-and-training-program-playbook">
+    <div class="pb-wrap intro">
+      <div class="lead-in">
+        <div class="eyebrow"><i></i> Security awareness &amp; training</div>
+        <h1>Cyber Awareness<br><em>Playbook</em></h1>
+        <p>A practical guide to building, running and measuring a cyber awareness program for your organization.</p>
+        <div class="hero-actions">
+          <a class="pb-btn solid" id="start" href="{{ nav.pages[1].url | url }}"><span>Start reading</span> {{ icon("arrow") }}</a>
+          <a class="pb-btn secondary" href="{{ 'contents/' | url }}">{{ icon('calendar') }} Monthly contents</a>
+        </div>
+      </div>
+      <div class="artwork" aria-hidden="true">{% include "book.svg" %}</div>
+    </div>
+  </section>
+  <section class="pb-wrap library" id="how-the-playbook-is-organized">
+    <div class="section-line">
+      <div class="section-heading"><h2>Explore the playbook</h2><span>{{ sections | length }} chapters <b>·</b> {{ sections|map(attribute="children")|map("length")|sum }} guides</span></div>
+      <div class="view-switch" role="group" aria-label="Choose chapter layout">
+        <button data-layout="grid" title="Grid view" aria-label="Grid view" aria-pressed="true">{{ icon('grid') }}</button>
+        <button data-layout="list" title="List view" aria-label="List view" aria-pressed="false">{{ icon('list') }}</button>
+      </div>
+    </div>
+    <div id="chapter-cards" class="cards">
+      {% for section in sections %}
+      {% set key = section.children[0].url.split('/')[0] %}
+      <details class="chapter-card" id="{{ key }}">
+        <summary>
+          <span class="glyph">{{ icon(key) }}</span>
+          <span class="ordinal">Chapter {{ "%02d"|format(loop.index) }}</span>
+          <span class="card-arrow">{{ icon('down','rotate') }}</span>
+          <span class="card-title">{{ section.title }}</span>
+          <span class="card-note">{{ descriptions.get(key, '') }}</span>
+          <span class="card-count">{{ section.children|length }} guides</span>
+        </summary>
+        <div class="chapter-items">
+          {% for guide in section.children %}{{ guide_link(guide) }}{% endfor %}
+        </div>
+      </details>
+      {% endfor %}
+    </div>
+  </section>
+  <section id="where-to-start" class="pb-wrap paths">
+    <h2>Where to start</h2>
+    <div class="paths-grid">
+      {% for name,items in [('Launch a program', ['business-case/why-needed/','foundations/frameworks/','plan/roadmap/']),('Improve a program',['foundations/maturity/','measure/metrics/','operate/clickers/','operate/reporting-culture/'])] %}
+      <section class="route">
+        <h3>{{ name }}</h3>
+        {% for url in items %}
+          {% for guide in nav.pages if guide.url == url %}{{ guide_link(guide) }}{% endfor %}
+        {% endfor %}
+      </section>
+      {% endfor %}
+    </div>
+  </section>
+  <section class="pb-wrap cycle md-typeset" id="cycle">{{ page.content }}</section>
+</div>

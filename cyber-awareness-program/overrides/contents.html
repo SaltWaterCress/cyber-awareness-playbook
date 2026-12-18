@@ -1,0 +1,62 @@
+<div class="pb-wrap program-library">
+  <header class="program-title">
+    <div>
+      <div class="eyebrow"><i></i> Monthly campaigns</div>
+      <h1>Contents</h1>
+      <p>Choose a month to get a campaign plan, newsletter, webinar and team activity.</p>
+    </div>
+    <div class="pack-actions">
+      <button class="pb-btn" id="customize">{{ icon("design") }} Personalize</button>
+      <button class="pb-btn solid" id="download">{{ icon("toolkit") }} Download pack</button>
+    </div>
+  </header>
+  <div class="month-picker" role="group" aria-label="Choose a month"></div>
+  <div class="campaign-ui">
+    <section class="banner">
+      <div class="month-stamp">{{ icon("calendar") }}<span id="month-label"></span></div>
+      <h2 id="campaign-title" aria-live="polite"></h2>
+      <div id="month-meta"></div>
+    </section>
+    <div class="pack-nav" role="group" aria-label="Campaign materials">
+      <button data-show="plan">{{ icon('plan') }}Run plan</button>
+      <button data-show="newsletter">{{ icon('toolkit') }}Newsletter</button>
+      <button data-show="webinar">{{ icon('business-case') }}Webinar</button>
+      <button data-show="activity">{{ icon('operate') }}Team activity</button>
+    </div>
+    <div class="asset-tools">
+      <span id="asset-hint"></span>
+      <div>
+        <button class="pb-btn solid" id="present">{{ icon('up') }} Present</button>
+        <button class="pb-btn" id="copy-material">{{ icon('copy') }} <span>Copy</span></button>
+        <button class="pb-btn" id="print-material" aria-label="Print current material" title="Print or save as PDF">{{ icon('print') }}</button>
+      </div>
+    </div>
+  </div>
+  <article class="md-typeset md-content__inner materials">{{ page.content }}</article>
+  <div class="campaign-footer">
+    <a href="{{ 'operate/annual-calendar/' | url }}">{{ icon('calendar') }} Annual calendar</a>
+    <button class="pb-btn" id="following"><span></span> {{ icon('arrow') }}</button>
+  </div>
+</div>
+<dialog id="personal" aria-labelledby="personal-title">
+  <form>
+    <div class="panel-title"><h2 id="personal-title">Personalize your materials</h2><button type="button" class="round" data-cancel aria-label="Close">{{ icon('close') }}</button></div>
+    <div class="fields">
+      <p>These details replace the placeholders in all twelve campaigns on this device. Leave a field blank to keep its placeholder.</p>
+      <label>Organization name<input name="organization" placeholder="Example Company" maxlength="80" autocomplete="off"></label>
+      <label>Reporting channel<input name="channel" placeholder="The Report button in your mail app" maxlength="140" autocomplete="off"></label>
+      <div class="pack-actions"><button type="button" class="pb-btn" data-clear>Clear fields</button><button class="pb-btn solid" type="submit">Apply to all months</button></div>
+    </div>
+  </form>
+</dialog>
+<dialog id="presenter" aria-label="Webinar slides">
+  <div class="deck">
+    <div class="deck-top"><span></span><button class="round" aria-label="End presentation" data-cancel>{{ icon('close') }}</button></div>
+    <div class="screen" aria-live="polite"></div>
+    <div class="deck-footer">
+      <button class="pb-btn" id="back-slide">{{ icon('back') }} Back</button>
+      <span class="deck-progress"></span>
+      <button class="pb-btn solid" id="next-slide"><span>Next</span> {{ icon('arrow') }}</button>
+    </div>
+  </div>
+</dialog>

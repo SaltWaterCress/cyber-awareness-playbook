@@ -6,31 +6,32 @@ edit_uri: ""
 
 theme:
   name: material
+  custom_dir: overrides
+  favicon: images/mark.svg
   font: false
   features:
-    - navigation.sections
-    - navigation.top
-    - navigation.footer
     - search.suggest
     - search.highlight
     - content.code.copy
-    - toc.follow
   palette:
     - scheme: default
       primary: custom
       accent: custom
       toggle:
-        icon: material/weather-night
+        icon: octicons/moon-24
         name: Switch to dark mode
     - scheme: slate
       primary: custom
       accent: custom
       toggle:
-        icon: material/weather-sunny
+        icon: octicons/sun-24
         name: Switch to light mode
 
 extra_css:
   - stylesheets/extra.css
+
+extra_javascript:
+  - scripts/playbook.js
 
 markdown_extensions:
   - tables
@@ -83,3 +84,4 @@ nav:
   - Reference:
       - Glossary: reference/glossary.md
       - Further reading: reference/further-reading.md
+  - Contents: contents/index.md

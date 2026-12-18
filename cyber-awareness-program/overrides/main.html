@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% from "ui.html" import icon, chapters, guide_link with context %}
+{% block extrahead %}
+  <link rel="preload" href="{{ 'fonts/dm-sans.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+  {% if page and page.url == 'contents/' %}
+    <link rel="stylesheet" href="{{ 'stylesheets/contents.css' | url }}">
+    <script defer src="{{ 'scripts/contents.js' | url }}"></script>
+  {% endif %}
+{% endblock %}
+
+{% block header %}
+{% set current = page.url if page else '' %}
+{% set home = nav.homepage.url | url %}
+<header class="md-header pb-header" data-md-component="header">
+  <nav class="pb-wrap pb-bar" aria-label="Main">
+    <button class="round mobile-menu" aria-label="Open chapters" data-open="library">{{ icon('menu') }}</button>
+    <a class="identity" href="{{ home }}" data-md-component="logo">
+      <img width="35" height="38" src="{{ 'images/mark.svg' | url }}" alt="">Cyber Playbook
+    </a>
+    <div class="primary-links">
+      <a href="{{ home }}" {% if page.is_homepage %}aria-current="page"{% endif %}>Overview</a>
+      <button data-open="library" aria-haspopup="dialog" {% if current and not current.startswith('toolkit/') and current not in ['plan/roadmap/','contents/'] %}class="active"{% endif %}>Chapters {{ icon('down') }}</button>
+      <a href="{{ 'contents/' | url }}" {% if current == 'contents/' %}aria-current="page"{% endif %}>Contents</a>
+      <a href="{{ 'plan/roadmap/' | url }}" {% if current == 'plan/roadmap/' %}aria-current="page"{% endif %}>Roadmap</a>
+      <a href="{{ home }}#toolkit" {% if current.startswith('toolkit/') %}class="active"{% endif %}>Templates</a>
+    </div>
+    <div class="bar-tools">
+      <button class="search-toggle" type="button" aria-label="Search the playbook" aria-haspopup="dialog">{{ icon('search') }} <span>Search</span><kbd>/</kbd></button>
+      <button class="round saved-trigger" data-open="saved" aria-label="Saved guides" title="Saved guides" aria-haspopup="dialog">{{ icon('save') }}</button>
+      {% include "partials/palette.html" %}
+      {% include "partials/javascripts/palette.html" %}
+    </div>
+    {% include "partials/search.html" %}
+  </nav>
+  <div class="read-line" aria-hidden="true"></div>
+</header>
+<dialog id="library" class="panel" aria-labelledby="library-title">
+  <div class="panel-title"><h2 id="library-title">Chapters</h2><button aria-label="Close chapters" class="round" data-close>{{ icon('close') }}</button></div>
+  <div class="panel-body">
+    <div class="panel-shortcuts"><a href="{{ home }}">Overview</a><a href="{{ 'contents/' | url }}">Contents</a><a href="{{ 'plan/roadmap/' | url }}">Roadmap</a><a href="{{ home }}#toolkit">Templates</a></div>
+    <div class="completion"><span data-total>0 of {{ nav.items|selectattr("is_section")|map(attribute="children")|map("length")|sum }} guides read</span><progress value="0" max="{{ nav.items|selectattr("is_section")|map(attribute="children")|map("length")|sum }}" aria-label="Reading progress"></progress></div>
+    {{ chapters(nav) }}
+    <a class="git-link" href="{{ config.repo_url }}">View on GitHub {{ icon('up') }}</a>
+  </div>
+</dialog>
+<dialog id="saved" class="panel" aria-labelledby="saved-title">
+  <div class="panel-title"><h2 id="saved-title">Saved guides</h2><button aria-label="Close saved guides" class="round" data-close>{{ icon('close') }}</button></div>
+  <div class="panel-body">
+    <p class="no-saves">Choose Save on any guide to keep it here for later.</p>
+    <div id="saved-list"></div>
+    <p class="local-note">Reading progress and saved guides stay in this browser.</p>
+  </div>
+</dialog>
+<div role="status" class="notice" aria-live="polite"></div>
+{% endblock %}
+
+{% block site_nav %}{% endblock %}
+{% block container %}
+  <div class="md-content" data-md-component="content">
+    {% if page and page.is_homepage %}
+      {% include "overview.html" %}
+    {% elif page and page.url == 'contents/' %}
+      {% include "contents.html" %}
+    {% elif page and page.file %}
+      <div class="pb-wrap reader" data-page="{{ page.url }}">
+        <aside class="contents">
+          <a class="content-shortcut" href="{{ 'contents/' | url }}">{{ icon('calendar') }} Monthly contents</a>
+          <div class="aside-title">Chapters</div>
+          {{ chapters(nav) }}
+          <div class="completion"><span data-total></span><progress value="0" max="{{ nav.items|selectattr("is_section")|map(attribute="children")|map("length")|sum }}" aria-label="Reading progress"></progress></div>
+        </aside>
+        <div class="paper">
+          <div class="article-tools">
+            <div class="crumbs"><a href="{{ nav.homepage.url | url }}">Overview</a><span>/</span><button data-open="library">{{ page.parent.title }}</button></div>
+            <div class="actions">
+              <button class="save-action" aria-pressed="false">{{ icon("save") }} <span>Save</span></button>
+              <button data-print title="Print or save as PDF" aria-label="Print or save as PDF">{{ icon("print") }}</button>
+            </div>
+          </div>
+          <article class="md-content__inner md-typeset prose">
+            {% block content %}{{ page.content }}{% endblock %}
+          </article>
+          <div class="guide-end">
+            <button class="pb-btn complete" aria-pressed="false">{{ icon("check") }}<span>Mark as read</span></button>
+            <button class="to-top">Back to top ↑</button>
+          </div>
+          <nav class="pager" aria-label="Adjacent guides">
+            {% if page.previous_page %}<a href="{{ page.previous_page.url | url }}"><small>← Previous</small>{{ page.previous_page.title }}</a>{% endif %}
+            {% if page.next_page %}<a class="next" href="{{ page.next_page.url | url }}"><small>Next →</small>{{ page.next_page.title }}</a>
+            {% else %}<a class="next" href="{{ nav.homepage.url | url }}"><small>Finish →</small>Overview</a>{% endif %}
+          </nav>
+        </div>
+        <aside class="page-index">
+          {% if page.toc and (page.toc|first).children %}
+          <div class="aside-title">On this page</div>
+          {% for item in (page.toc|first).children %}<a href="{{ item.url }}">{{ item.title }}</a>{% endfor %}
+          {% endif %}
+          {% if page.url.startswith('toolkit/') %}
+            <button aria-label="Copy template" title="Copy template" class="copy-text">{{ icon('copy') }} Copy template</button>
+          {% endif %}
+        </aside>
+      </div>
+    {% else %}
+      <div class="pb-wrap missing"><h1>Page unavailable</h1><a href="{{ nav.homepage.url | url }}">Return to the playbook</a></div>
+    {% endif %}
+  </div>
+{% endblock %}
+
+{% block footer %}
+<footer class="pb-footer">
+  <div class="pb-wrap">
+    <span>Cyber Awareness &amp; Training Program Playbook</span>
+    <a href="{{ 'reference/glossary/' | url }}">Glossary</a>
+    <a href="{{ 'reference/further-reading/' | url }}">Further reading</a>
+    <a href="{{ config.repo_url }}">GitHub {{ icon('up') }}</a>
+  </div>
+</footer>
+{% endblock %}

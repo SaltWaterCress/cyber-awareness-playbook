@@ -1,0 +1,70 @@
+<svg viewBox="0 0 600 460" xmlns="http://www.w3.org/2000/svg" fill="none" class="book-art">
+  <defs>
+    <linearGradient id="cover" x1="0" x2=".77" y1="0" y2="1">
+      <stop stop-color="#3e5750"/><stop offset=".46" stop-color="#203b34"/><stop offset="1" stop-color="#122824"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1"><stop stop-color="#172e29"/><stop offset=".35" stop-color="#4a6258"/><stop offset=".76" stop-color="#1d342d"/><stop offset="1" stop-color="#0c1b18"/></linearGradient>
+    <linearGradient id="strap"><stop stop-color="#92bd4a"/><stop offset=".13" stop-color="#d4ff85"/><stop offset=".48" stop-color="#b8ef65"/><stop offset=".9" stop-color="#a2da51"/><stop offset="1" stop-color="#80b73c"/></linearGradient>
+    <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#7f9989"/><stop offset=".15" stop-color="#c1d0bd"/><stop offset=".55" stop-color="#eff3dd"/><stop offset="1" stop-color="#a0b39e"/></linearGradient>
+    <pattern id="leaves" width="9" height="4.7" patternUnits="userSpaceOnUse" patternTransform="rotate(-21.31)">
+      <path stroke="#566c5b" stroke-width=".7" opacity=".56" d="M0 .5h9M0 3h9"/><path stroke="#fff" opacity=".8" stroke-width=".6" d="M0 2h9"/>
+    </pattern>
+    <pattern id="coverDots" width="9" height="9" patternUnits="userSpaceOnUse"><circle fill="#d2fbbb" opacity=".25" cx="2" cy="2" r=".6"/></pattern>
+    <pattern id="threads" width="2" height="3" patternUnits="userSpaceOnUse"><path stroke="#3c6b1a" opacity=".28" stroke-width=".5" d="M1 0v3"/></pattern>
+    <filter id="bl"><feGaussianBlur stdDeviation="12"/></filter>
+    <filter id="badgeShadow" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#253a29" flood-opacity=".16"/></filter>
+    <path id="front-edge" d="M253 348 477 260v35L253 383Z"/>
+    <g id="dial-tick" stroke="#caeea3" opacity=".62" stroke-width=".75"><path d="M0-94v7M8-93v3m8-2v3m8-2v4m8-2v4"/></g>
+    <g id="dial-group"><use href="#dial-tick"/><use href="#dial-tick" transform="rotate(22.5)"/><use href="#dial-tick" transform="rotate(45)"/><use href="#dial-tick" transform="rotate(67.5)"/></g>
+    <g id="pin"><circle r="6" fill="#e3ffd2" stroke="#649958"/><circle r="2.5" fill="#327d47"/></g>
+    <g id="badge"><rect x="-31" y="-30" width="62" height="62" rx="16" fill="#b9cfc1"/><rect x="-31" y="-33" width="62" height="62" rx="16" fill="#fff" stroke="#bcd2c5"/></g>
+  </defs>
+  <g stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 6" stroke-linejoin="round">
+    <path d="M34 245v-92l72-29m222-96 101 39 64-25M370 358l77 39 109-49v-64l-47-23M272 387l-65 28-127-66v-51"/>
+    <path d="m485 125 67 33v60m-63 23 63-23 22 12M71 201l-33 13M203 78l-53-27H78"/>
+  </g>
+  <g><use href="#pin" x="552" y="218"/><use href="#pin" x="78" y="51"/><use href="#pin" x="207" y="415"/><use href="#pin" x="429" y="67"/><use href="#pin" x="34" y="245"/></g>
+  <path filter="url(#bl)" d="m93 191 247-97 162 228-257 100Z" fill="#0d271b" opacity=".2"/>
+  <g class="volume">
+    <!-- Back board, rounded binding, book block and two fabric page markers. -->
+    <path d="m99 168 237-94 149 217q6 10-2 14l-226 88q-11 4-18-6L98 181Z" fill="#0f211c" stroke="#0c1d19" stroke-width="2"/>
+    <path d="m244 383 239-93 3 7q1 3-4 5l-229 89Z" fill="#354d43"/>
+    <path d="m97 130 152 209 13 52q-15 9-25-6L94 178q-5-5-5-18v-18q0-9 8-12Z" fill="url(#edge)" stroke="#172f26" stroke-width="2"/>
+    <path d="m91 145 142 206q6 9 13 9" stroke="#a5c3ad" opacity=".4" stroke-width="2"/>
+    <path d="m114 185 1 21m9-6 1 21m80 93 1 21m9-6 1 21" stroke="#b7ed6f" stroke-width="4"/>
+    <use href="#front-edge" fill="url(#paper)" stroke="#7e917f"/><use href="#front-edge" fill="url(#leaves)"/>
+    <path d="m304 350 33-13 40 52-22-1-11 16Z" fill="#57892b"/>
+    <path d="m304 350 33-13 40 48-22-1-11 16Z" fill="url(#strap)"/>
+    <path d="m362 334 18-7 24 31-10-2-8 9Z" fill="#294c39"/>
+    <path d="M96 132 334 39l151 217q5 7-3 10l-230 90q-7 3-14-5L93 143Z" fill="#0b1a16"/>
+    <g transform="matrix(.91 -.355 .47 .685 97 130)">
+      <rect width="260" height="320" rx="9" fill="url(#cover)" stroke="#0f241e" stroke-width="2"/>
+      <rect width="260" height="320" rx="9" fill="url(#coverDots)"/>
+      <path d="M6 3h245q5 0 6 4M4 9v298" stroke="#aac9b6" opacity=".42" stroke-width="2"/>
+      <path d="M15 2v316" stroke="#10271f" stroke-width="3"/><path d="M18 2v316" stroke="#647c70" stroke-width="1.5"/>
+      <path d="M34 26h38m-38 5h20M35 287h22m-22 5h36m114-5h17m-17 5h17" stroke="#bded81" stroke-width="2.5"/>
+      <g transform="translate(124 159)">
+        <g stroke="#aacfb6" opacity=".56" stroke-width="1"><circle r="82"/><circle r="67" stroke-dasharray="2 5"/>
+          <path d="M-90 0h32M58 0h32M0-86v28M0 58v28M-62-62l18 18m88 88 18 18m-124 0 18-18m88-88 18-18"/>
+          <path d="M-26-78v-19l-18-18v-24m93 72v-24l13-13h21M28 77v22l14 14v26m-93-74v26l-17 17h-21M-76-30h-9l-15-15m177 74h9l12 12"/>
+        </g>
+        <use href="#dial-group"/><use href="#dial-group" transform="rotate(90)"/><use href="#dial-group" transform="rotate(180)"/><use href="#dial-group" transform="rotate(270)"/>
+        <g fill="#bff479"><circle cy="-82" r="3"/><circle cy="82" r="3"/><circle cx="82" r="3"/><circle cx="-82" r="3"/><circle cx="-44" cy="-139" r="3"/><circle cx="42" cy="139" r="3"/></g>
+        <path d="M0-54 49-35v29Q49 34 0 60-49 34-49-6v-29Z" fill="#0b2019" transform="translate(0 4)"/>
+        <path d="M0-54 49-35v29Q49 34 0 60-49 34-49-6v-29Z" fill="#c1f57e" stroke="#dcffab" stroke-width="2"/>
+        <path d="M0-44 40-29v23Q40 28 0 50-40 28-40-6v-23Z" fill="none" stroke="#4d792d" stroke-width="1.6"/>
+        <path d="m-20-2 14 15 27-31" stroke="#142f24" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <path d="M216 1h24v318h-24Z" fill="#071a12" opacity=".56"/>
+      <rect x="221" width="21" height="320" rx="2" fill="url(#strap)"/><rect x="221" width="21" height="320" fill="url(#threads)"/>
+    </g>
+    <path d="m448.5 271 19-7.5q2 0 2 4v34l-19 7.5v-33Z" fill="#8ebe50" stroke="#78a63f"/>
+    <path d="m453 273 1 32m12-36v33" stroke="#a4d565" stroke-width="1.5"/>
+  </g>
+  <g transform="translate(489 108) rotate(9)" filter="url(#badgeShadow)"><g class="float-a"><use href="#badge"/>
+    <g stroke="#163e30" stroke-width="2.7" stroke-linejoin="round"><rect fill="#bef47a" x="-14" y="-7" width="28" height="21" rx="4"/><path d="M-9-7v-5a9 9 0 0 1 18 0v5M0 0v7"/></g></g></g>
+  <g transform="translate(83 292) rotate(-10)" filter="url(#badgeShadow)"><g class="float-b"><use href="#badge"/>
+    <g stroke="#163e30" stroke-width="2.6" stroke-linejoin="round"><rect x="-17" y="-14" width="34" height="24" rx="4" fill="#e2fca7"/><path d="M-16-12 0 0l16-12m-31 20 10-10m20 10L5-2"/></g></g></g>
+  <g transform="translate(508 365) rotate(8)" filter="url(#badgeShadow)"><g class="float-c"><use href="#badge"/>
+    <g stroke="#163e30" stroke-width="2.6"><circle r="8" cy="-10" fill="#c8f887"/><path d="M-15 13a15 12 0 0 1 30 0Z" fill="#c8f887" stroke-linejoin="round"/></g></g></g>
+</svg>

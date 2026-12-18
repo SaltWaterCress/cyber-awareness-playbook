@@ -1,0 +1,44 @@
+{# Compact line drawings shared by the header, chapters and reading tools. #}
+{% macro icon(key, cls="") -%}
+{% set shapes = {
+  "menu":"M3 5h18M3 12h18M3 19h18",
+  "arrow":"M4 12h16m-6-6 6 6-6 6",
+  "back":"M20 12H4m6-6-6 6 6 6",
+  "up":"M6 18 18 6H7m11 0v11",
+  "down":"m6 9 6 6 6-6",
+  "close":"m5 5 14 14M19 5 5 19",
+  "grid":"M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z",
+  "list":"M8 5h13M8 12h13M8 19h13M3 5h.01M3 12h.01M3 19h.01",
+  "save":"M5 5q0-2 2-2h10q2 0 2 2v16l-7-4.5L5 21Z",
+  "check":"m4 12 5 5L20 6",
+  "print":"M6 8V3h12v5m0 9h3V8H3v9h3m0-4h12v8H6zm11-3h1",
+  "copy":"M9 9h12v12H9ZM5 15H3V3h12v2",
+  "business-case":"M3 9h5l12-6v17L8 15H3Zm5 0v6m-3 0 2 6h4l-2-5",
+  "foundations":"m2 7 10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5",
+  "design":"m3 16 13-13q1-1 2 0l3 3q1 1 0 2L8 21H3Zm11-11 5 5m-15 5 5 5M3 4h6M3 4v6m12 11h6v-6",
+  "operate":"m9 3 .5 2a7 7 0 0 0-2.8 1.6l-2-.5L2.5 10 4 11.5v2L2.5 15l2.2 3.8 2-.5L9 20l.5 2h5l.5-2 2.5-1.7 2 .5 2-3.8-1.5-1.5v-2l1.5-1.5-2-3.9-2 .5L15 5l-.5-2Zm6.5 9.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0Z",
+  "threats":"M21.5 12A9.5 9.5 0 1 1 12 2.5M17 12a5 5 0 1 1-5-5m0 5 9-9m-9 9h.01",
+  "measure":"M4 20v-7h3v7Zm7 0V8h3v12Zm7 0V3h3v17Z",
+  "plan":"m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3Zm7-3v15m6-12v15",
+  "toolkit":"M8 3h8l5 5v10H8ZM16 3v5h5M4 7H3v15h13v-1m-5-10h6m-6 3h4",
+  "reference":"M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14",
+  "search":"M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6",
+  "clock":"M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0Zm-10-6v6l4 2",
+  "calendar":"M3 5h18v16H3ZM7 3v4m10-4v4M3 10h18m-14 4h.1m4.9 0h.1m4.9 0h.1m-10 3h.1m4.9 0h.1"
+} %}
+<svg aria-hidden="true" class="ic {{ cls }}" viewBox="0 0 24 24"><path d="{{ shapes.get(key,shapes.reference) }}"/></svg>
+{%- endmacro %}
+
+{% macro guide_link(guide) %}
+<a href="{{ guide.url | url }}" data-guide="{{ guide.url }}"><span>{{ guide.title }}</span>{{ icon('check','done-icon') }}{{ icon('arrow','link-arrow') }}</a>
+{% endmacro %}
+
+{% macro chapters(nav) %}
+{% for chapter in nav.items if chapter.is_section %}
+  {% set key = chapter.children[0].url.split('/')[0] %}
+  <details class="chapter-group" {% if chapter.active %}open{% endif %}>
+    <summary>{{ icon(key) }}<span>{{ chapter.title }}</span>{{ icon('down','rotate') }}</summary>
+    <div>{% for guide in chapter.children %}{{ guide_link(guide) }}{% endfor %}</div>
+  </details>
+{% endfor %}
+{% endmacro %}
