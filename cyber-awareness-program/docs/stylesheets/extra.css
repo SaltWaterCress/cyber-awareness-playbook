@@ -412,3 +412,23 @@ details[open]>div,.prose,.cards.refresh{animation:reveal .28s var(--ease)}
   .hero-actions .pb-btn{padding:0 11px;font-size:13px}
   .hero-actions .pb-btn .ic{width:17px}
 }
+
+/* Keep the full site name legible at narrow widths. */
+.pb-bar{gap:clamp(16px,2.5vw,42px)}
+.identity{line-height:1.06}
+@media(max-width:1220px){
+  .pb-bar{gap:18px}
+  .identity span span{display:block}
+}
+@media(max-width:900px){
+  .pb-bar{gap:8px}
+  .identity span span{display:inline}
+}
+@media(max-width:560px){
+  .identity span span{display:block}
+  .pb-bar{gap:3px}
+}
+@media(max-width:365px){
+  .identity{font-size:14px}
+  .identity img{width:22px}
+}

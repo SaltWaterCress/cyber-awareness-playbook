@@ -1,4 +1,3 @@
+# [Cyber Awareness and Training](https://saltwatercress.github.io/cyber-awareness-playbook/)
 
-## [Cyber Awareness and Training Program Playbook]
-
-https://saltwatercress.github.io/cyber-awareness-playbook/
+[Explore the monthly newsletters](https://saltwatercress.github.io/cyber-awareness-playbook/contents/#january-newsletter)

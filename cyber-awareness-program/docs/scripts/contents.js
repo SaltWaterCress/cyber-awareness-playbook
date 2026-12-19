@@ -42,7 +42,7 @@
       node.data = template.replace(/\[Organization\]|\[reporting channel\]/g, slot =>
         (slot === '[Organization]' ? details.organization : details.channel) || slot);
     }
-    if (part) setHint();
+    if (part) { setHint(); updateEdition(); }
   }
   one('#customize').onclick = () => {
     const fields = one('form',personal).elements;
@@ -63,10 +63,81 @@
     one('form',personal).requestSubmit();
   };
   all('[data-cancel]').forEach(b => b.onclick = () => b.closest('dialog').close());
+  const editions = window.monthlyNewsletters;
+  const tools = one('#edition-tools'), preview = one('.edition');
+  const canvas = one('canvas',preview), status = one('#edition-status');
+  const pngButton = one('#png'), annualButton = one('#annual');
+  let format = editions ? 'graphic' : 'email';
+  let revision = 0, creatingZip = false;
+  const isLetter = () => part.dataset.part === 'newsletter';
+  const isGraphic = () => isLetter() && format === 'graphic';
+
+  // Draw to a detached canvas. A slow font or image load must never replace
+  // a more recent selection or let someone save the previous month's issue.
+  async function updateEdition() {
+    const ticket = ++revision;
+    tools.hidden = !isLetter() || !editions;
+    preview.hidden = !isGraphic();
+    one('.materials').hidden = isGraphic();
+    all('[data-format]').forEach(b => b.setAttribute('aria-pressed',String(b.dataset.format === format)));
+    annualButton.disabled = creatingZip;
+    if (!isLetter() || !editions) return;
+    pngButton.disabled = true;
+    canvas.hidden = true;
+    status.hidden = false;
+    status.textContent = 'Preparing the newsletter…';
+    try {
+      const sheet = document.createElement('canvas');
+      const transcript = await editions.draw(sheet,month,names[month],details);
+      if (ticket !== revision) return;
+      canvas.getContext('2d',{alpha:false}).drawImage(sheet,0,0);
+      canvas.setAttribute('aria-label',names[month]+' employee newsletter');
+      one('#edition-transcript').textContent = transcript;
+      status.hidden = true;
+      canvas.hidden = false;
+      pngButton.disabled = false;
+    } catch {
+      if (ticket !== revision) return;
+      status.textContent = 'The image could not load. Switch to Email text or reload to try again.';
+    }
+  }
+  function setFormat(next) {
+    format = next;
+    updateEdition();
+    setHint();
+  }
+  all('[data-format]').forEach(b => b.onclick = () => setFormat(b.dataset.format));
+  function saveFile(blob,name) {
+    const link = document.createElement('a');
+    link.download = name;
+    link.href = URL.createObjectURL(blob);
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+  }
+  pngButton.onclick = async () => {
+    const name = editions.filename(month,names[month]);
+    try { saveFile(await editions.png(canvas),name); }
+    catch { say('Could not save the image. Try printing the graphic instead.'); }
+  };
+  annualButton.onclick = async () => {
+    creatingZip = annualButton.disabled = true;
+    const label = one('span',annualButton);
+    try {
+      const zip = await editions.annual(names,details,n => {
+        label.textContent = 'Saving '+n+' of '+names.length;
+      });
+      saveFile(zip,'cyber-awareness-newsletters.zip');
+    } catch { say('Could not create the ZIP. Download each PNG separately.'); }
+    finally {
+      creatingZip = annualButton.disabled = false;
+      label.textContent = 'All 12 (ZIP)';
+    }
+  };
   function setHint() {
     let text = hints[part.dataset.part];
     if (part.dataset.part === 'plan') text += ' · ' + all('.week:checked',part).length + ' of 4 weeks complete';
     if (part.dataset.part === 'newsletter' && details.organization && details.channel) text = 'Employee email · Personalized';
+    if (isGraphic()) text = '1440 × 1860 PNG · ' + (details.organization || details.channel ? 'Personalized' : 'Use Personalize to add your contact details');
     one('#asset-hint').textContent = text;
   }
   campaigns.forEach((section,i) => {
@@ -110,7 +181,8 @@
     one('#month-meta').replaceChildren(...all(':scope > p',campaign).map(p=>p.cloneNode(true)));
     one('#following span').textContent = names[(month+1)%12];
     one('#present').hidden = part.dataset.part !== 'webinar';
-    one('#copy-material span').textContent = part.dataset.part === 'activity' ? 'Copy chat post' : 'Copy ' + one('h3',part).textContent.toLowerCase();
+    updateEdition();
+    one('#copy-material span').textContent = isLetter() ? 'Copy email' : part.dataset.part === 'activity' ? 'Copy chat post' : 'Copy ' + one('h3',part).textContent.toLowerCase();
     setHint();
   }
   function navigate(i, kind) {
@@ -152,12 +224,16 @@
       await navigator.clipboard.writeText(plainText(target));
       say(part.dataset.part === 'activity' ? 'Chat post copied' : one('h3',part).textContent+' copied');
     } catch {
+      if (isGraphic()) setFormat('email');
       getSelection().selectAllChildren(target);
       say('Content selected. Use your device’s Copy command.');
     }
   };
   // A self-contained, printable HTML handout includes all four materials and notes.
-  one('#download').onclick = () => {
+  one('#download').onclick = async () => {
+    const slug = campaign.dataset.month;
+    const button = one('#download');
+    button.disabled = true;
     const copy = campaign.cloneNode(true);
     all('[hidden]',copy).forEach(el=>el.hidden=false);
     all('.week',copy).forEach((box,i)=>box.replaceWith(all('.week',campaign)[i].checked?'[x] ':'[ ] '));
@@ -168,17 +244,28 @@
     file.head.prepend(charset);
     const css = file.createElement('style');
     css.textContent = 'body{max-width:840px;margin:36px auto;padding:0 18px;font:17px/1.6 system-ui;color:#152922}h2{font-size:32px}h3{font-size:25px;border-bottom:3px solid #9ecf63}table{border-collapse:collapse}th,td{padding:9px;text-align:left;border:1px solid #cbd7cf;vertical-align:top}blockquote,.post,.answer{background:#f2f7ed;margin:1em 0;padding:1px 14px}ol{list-style:upper-alpha}.slide{border:1px solid #cbd7cf;padding:18px;border-radius:12px;margin:18px 0;break-inside:avoid}h4{font-size:20px;margin:.6em 0}.material+.material{break-before:page}tr{break-inside:avoid}a{color:#176544}';
+    css.textContent += '.graphic{display:block;width:100%;max-width:74vh;height:auto;margin:auto;break-before:page;break-inside:avoid}.graphic+.material{break-before:page}@media screen{.graphic{max-width:100%;margin-top:36px}table{overflow-wrap:anywhere}body{overflow-wrap:anywhere}}';
     file.head.append(css);
     const meta=file.createElement('meta');
     meta.name='viewport';meta.content='width=device-width,initial-scale=1';
     file.head.append(meta);
+    if (editions) {
+      const sheet = document.createElement('canvas');
+      try {
+        const alt = await editions.draw(sheet,month,names[month],details);
+        const image = file.createElement('img');
+        image.alt = alt;
+        image.className = 'graphic';
+        image.src = sheet.toDataURL('image/png');
+        one('[data-part=newsletter]',copy).before(image);
+      } catch {
+        say('The image was unavailable. Your pack includes the email text.');
+      }
+    }
     file.body.append(copy);
     const blob = new Blob(['<!doctype html>',file.documentElement.outerHTML],{type:'text/html;charset=utf-8'});
-    const link = document.createElement('a');
-    link.download = 'awareness-'+campaign.dataset.month+'.html';
-    link.href = URL.createObjectURL(blob);
-    link.click();
-    setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+    button.disabled = false;
+    saveFile(blob,'awareness-'+slug+'.html');
   };
   function showSlide(index) {
     position=index;

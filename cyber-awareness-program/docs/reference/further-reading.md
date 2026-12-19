@@ -1,6 +1,6 @@
 # Further reading
 
-The following sources underpin much of this playbook. Check each for the current edition before citing it.
+The following sources inform these guides. Check each for the current edition before citing it.
 
 ## Standards and guidance
 

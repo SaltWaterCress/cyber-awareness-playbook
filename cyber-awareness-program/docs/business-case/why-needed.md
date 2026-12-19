@@ -31,4 +31,4 @@ The goal is behavior, not knowledge. A program succeeds when employees recognize
 
 ## What the program is not
 
-It is not a substitute for technical controls such as email filtering, MFA, endpoint protection, and least privilege access. It works alongside them. It is also not a disciplinary program. Programs built on blame suppress reporting, which makes the organization less safe. The design choices in the rest of this playbook follow from that principle.
+It is not a substitute for technical controls such as email filtering, MFA, endpoint protection, and least privilege access. It works alongside them. It is also not a disciplinary program. Programs built on blame suppress reporting, which makes the organization less safe. The design choices in the other guides follow from that principle.

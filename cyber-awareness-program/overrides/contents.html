@@ -3,7 +3,7 @@
     <div>
       <div class="eyebrow"><i></i> Monthly campaigns</div>
       <h1>Contents</h1>
-      <p>Choose a month to get a campaign plan, newsletter, webinar and team activity.</p>
+      <p>Choose a month to get a campaign plan, graphic newsletter, webinar and team activity.</p>
     </div>
     <div class="pack-actions">
       <button class="pb-btn" id="customize">{{ icon("design") }} Personalize</button>
@@ -23,6 +23,16 @@
       <button data-show="webinar">{{ icon('business-case') }}Webinar</button>
       <button data-show="activity">{{ icon('operate') }}Team activity</button>
     </div>
+    <div id="edition-tools" hidden>
+      <div class="formats" role="group" aria-label="Newsletter format">
+        <button data-format="graphic" aria-pressed="true">{{ icon("picture") }}Graphic</button>
+        <button data-format="email" aria-pressed="false">{{ icon("list") }}Email text</button>
+      </div>
+      <div class="pack-actions">
+        <button class="pb-btn solid" id="png" disabled>{{ icon("download") }}Download PNG</button>
+        <button class="pb-btn" id="annual" disabled>{{ icon("download") }}<span>All 12 (ZIP)</span></button>
+      </div>
+    </div>
     <div class="asset-tools">
       <span id="asset-hint"></span>
       <div>
@@ -31,6 +41,11 @@
         <button class="pb-btn" id="print-material" aria-label="Print current material" title="Print or save as PDF">{{ icon('print') }}</button>
       </div>
     </div>
+  </div>
+  <div class="edition" hidden>
+    <p id="edition-status" role="status">Preparing the newsletter…</p>
+    <canvas width="1440" height="1860" role="img" aria-describedby="edition-transcript" hidden></canvas>
+    <div id="edition-transcript" class="sr-only"></div>
   </div>
   <article class="md-typeset md-content__inner materials">{{ page.content }}</article>
   <div class="campaign-footer">

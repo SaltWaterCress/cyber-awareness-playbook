@@ -28,7 +28,7 @@ Most organizations buy a platform for simulation, content, and tracking, and bui
 | Integration | Does it work with the email platform, identity provider, HR system, and SOC tools |
 | Data and privacy | Where is data stored, how is individual data protected, what are the retention and deletion terms |
 | Content quality | Is content current, engaging, accessible, and updated for AI-enabled threats |
-| Reporting | Can it produce the metrics in this playbook and export raw data |
+| Reporting | Can it produce the metrics in this guide and export raw data |
 | Security | Independent security assurance, such as SOC 2 or ISO 27001 reports |
 | Support and roadmap | Responsiveness, customer references, and clarity on product direction |
 | Cost | Pricing model, true cost per user including add-ons, contract flexibility |

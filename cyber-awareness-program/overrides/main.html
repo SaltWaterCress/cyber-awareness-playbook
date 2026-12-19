@@ -4,6 +4,7 @@
   <link rel="preload" href="{{ 'fonts/dm-sans.woff2' | url }}" as="font" type="font/woff2" crossorigin>
   {% if page and page.url == 'contents/' %}
     <link rel="stylesheet" href="{{ 'stylesheets/contents.css' | url }}">
+    <script defer src="{{ 'scripts/newsletters.js' | url }}"></script>
     <script defer src="{{ 'scripts/contents.js' | url }}"></script>
   {% endif %}
 {% endblock %}
@@ -15,7 +16,7 @@
   <nav class="pb-wrap pb-bar" aria-label="Main">
     <button class="round mobile-menu" aria-label="Open chapters" data-open="library">{{ icon('menu') }}</button>
     <a class="identity" href="{{ home }}" data-md-component="logo">
-      <img width="35" height="38" src="{{ 'images/mark.svg' | url }}" alt="">Cyber Playbook
+      <img width="35" height="38" src="{{ 'images/mark.svg' | url }}" alt=""><span>Cyber Awareness <span>and Training</span></span>
     </a>
     <div class="primary-links">
       <a href="{{ home }}" {% if page.is_homepage %}aria-current="page"{% endif %}>Overview</a>
@@ -25,7 +26,7 @@
       <a href="{{ home }}#toolkit" {% if current.startswith('toolkit/') %}class="active"{% endif %}>Templates</a>
     </div>
     <div class="bar-tools">
-      <button class="search-toggle" type="button" aria-label="Search the playbook" aria-haspopup="dialog">{{ icon('search') }} <span>Search</span><kbd>/</kbd></button>
+      <button class="search-toggle" type="button" aria-label="Search the site" aria-haspopup="dialog">{{ icon('search') }} <span>Search</span><kbd>/</kbd></button>
       <button class="round saved-trigger" data-open="saved" aria-label="Saved guides" title="Saved guides" aria-haspopup="dialog">{{ icon('save') }}</button>
       {% include "partials/palette.html" %}
       {% include "partials/javascripts/palette.html" %}
@@ -101,7 +102,7 @@
         </aside>
       </div>
     {% else %}
-      <div class="pb-wrap missing"><h1>Page unavailable</h1><a href="{{ nav.homepage.url | url }}">Return to the playbook</a></div>
+      <div class="pb-wrap missing"><h1>Page unavailable</h1><a href="{{ nav.homepage.url | url }}">Return to the homepage</a></div>
     {% endif %}
   </div>
 {% endblock %}
@@ -109,7 +110,7 @@
 {% block footer %}
 <footer class="pb-footer">
   <div class="pb-wrap">
-    <span>Cyber Awareness &amp; Training Program Playbook</span>
+    <span>{{ config.site_name }}</span>
     <a href="{{ 'reference/glossary/' | url }}">Glossary</a>
     <a href="{{ 'reference/further-reading/' | url }}">Further reading</a>
     <a href="{{ config.repo_url }}">GitHub {{ icon('up') }}</a>
